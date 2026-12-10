@@ -1,0 +1,2130 @@
+{
+  "info": {
+    "name": "APITUDE Transfer Operations",
+    "description": "",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "AVAIL",
+      "item": [
+        {
+          "name": "Availability - ONE WAY ARRIVAL ATLAS-IATA",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Api-Key",
+                "value": "{{Api-key}}",
+                "description": "",
+                "disabled": false,
+                "type": "default"
+              },
+              {
+                "key": "X-Signature",
+                "value": "{{X-Signature}}",
+                "description": "",
+                "disabled": false,
+                "type": "default"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "description": "",
+                "disabled": false,
+                "type": "default"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "description": "",
+                "disabled": false,
+                "type": "default"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "",
+            "url": {
+              "raw": "https://api.test.hotelbeds.com/transfer-api/1.0/availability/:language/from/:fromType/:fromCode/to/:toType/:toCode/:outbound/:adults/:children/:infants",
+              "protocol": "https",
+              "host": [
+                "api",
+                "test",
+                "hotelbeds",
+                "com"
+              ],
+              "path": [
+                "transfer-api",
+                "1.0",
+                "availability",
+                ":language",
+                "from",
+                ":fromType",
+                ":fromCode",
+                "to",
+                ":toType",
+                ":toCode",
+                ":outbound",
+                ":adults",
+                ":children",
+                ":infants"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "language",
+                  "value": "en"
+                },
+                {
+                  "key": "fromType",
+                  "value": "IATA"
+                },
+                {
+                  "key": "fromCode",
+                  "value": "MAD"
+                },
+                {
+                  "key": "toType",
+                  "value": "GPS"
+                },
+                {
+                  "key": "toCode",
+                  "value": "40.42274031536268, -3.6959143159750876"
+                },
+                {
+                  "key": "outbound",
+                  "value": "2026-12-28T17:00:00"
+                },
+                {
+                  "key": "adults",
+                  "value": "2"
+                },
+                {
+                  "key": "children",
+                  "value": "0"
+                },
+                {
+                  "key": "infants",
+                  "value": "0"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {},
+                "exec": [
+                  "// Begin UTC creation",
+                  "const CryptoJS = require('crypto-js');",
+                  "var utcDate = Math.floor(new Date().getTime() / 1000);",
+                  "",
+                  "// Begin Signature Assembly",
+                  "var publicKey = pm.environment.get(\"Api-key\");",
+                  "var privateKey = pm.environment.get(\"secret\");",
+                  "var assemble = publicKey + privateKey + utcDate;",
+                  "",
+                  "// Begin SHA-256 Encryption",
+                  "const hash = CryptoJS.SHA256(assemble).toString(CryptoJS.enc.Hex);",
+                  "",
+                  "// Set header variable",
+                  "pm.environment.set(\"X-Signature\", hash);",
+                  "pm.environment.set(\"X-Timestamp\", utcDate);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Availability - ONE WAY DEPARTURE GPS-IATA",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Api-Key",
+                "value": "{{Api-key}}",
+                "description": "",
+                "disabled": false,
+                "type": "default"
+              },
+              {
+                "key": "X-Signature",
+                "value": "{{X-Signature}}",
+                "description": "",
+                "disabled": false,
+                "type": "default"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "",
+            "url": {
+              "raw": "https://api.test.hotelbeds.com/transfer-api/1.0/availability/:language/from/:fromType/:fromCode/to/:toType/:toCode/:outbound/:adults/:children/:infants",
+              "protocol": "https",
+              "host": [
+                "api",
+                "test",
+                "hotelbeds",
+                "com"
+              ],
+              "path": [
+                "transfer-api",
+                "1.0",
+                "availability",
+                ":language",
+                "from",
+                ":fromType",
+                ":fromCode",
+                "to",
+                ":toType",
+                ":toCode",
+                ":outbound",
+                ":adults",
+                ":children",
+                ":infants"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "language",
+                  "value": "en"
+                },
+                {
+                  "key": "fromType",
+                  "value": "GPS"
+                },
+                {
+                  "key": "fromCode",
+                  "value": "40.75494043819047, -73.9851526626658"
+                },
+                {
+                  "key": "toType",
+                  "value": "IATA"
+                },
+                {
+                  "key": "toCode",
+                  "value": "JFK"
+                },
+                {
+                  "key": "outbound",
+                  "value": "2026-06-14T10:15:00"
+                },
+                {
+                  "key": "adults",
+                  "value": "2"
+                },
+                {
+                  "key": "children",
+                  "value": "1"
+                },
+                {
+                  "key": "infants",
+                  "value": "0"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {},
+                "exec": [
+                  "",
+                  "//Begin UTC creation",
+                  "const CryptoJS = require('crypto-js');",
+                  "var utcDate = Math.floor(new Date().getTime() / 1000);",
+                  "const vars = bru.envVariables;",
+                  " ",
+                  "//Begin Signature Assembly",
+                  "var publicKey = vars[\"Api-key\"];",
+                  "var privateKey = vars.secret;",
+                  "var assemble = (publicKey+privateKey+utcDate);",
+                  " ",
+                  "//Begin SHA-256 Encryption",
+                  "const hash = CryptoJS.SHA256(assemble).toString();",
+                  "const encryption = (hash.toString(CryptoJS.enc.Hex));",
+                  "pm.environment.set(\"X-Signature\", encryption);",
+                  ""
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Availability - ROUND SERVICE PORT-GPS",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Api-Key",
+                "value": "{{Api-key}}",
+                "description": "",
+                "disabled": false,
+                "type": "default"
+              },
+              {
+                "key": "X-Signature",
+                "value": "{{X-Signature}}",
+                "description": "",
+                "disabled": false,
+                "type": "default"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "",
+            "url": {
+              "raw": "https://api.test.hotelbeds.com/transfer-api/1.0/availability/:language/from/:fromType/:fromCode/to/:toType/:toCode/:outbound/:inbound/:adults/:children/:infants",
+              "protocol": "https",
+              "host": [
+                "api",
+                "test",
+                "hotelbeds",
+                "com"
+              ],
+              "path": [
+                "transfer-api",
+                "1.0",
+                "availability",
+                ":language",
+                "from",
+                ":fromType",
+                ":fromCode",
+                "to",
+                ":toType",
+                ":toCode",
+                ":outbound",
+                ":inbound",
+                ":adults",
+                ":children",
+                ":infants"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "language",
+                  "value": "en"
+                },
+                {
+                  "key": "fromType",
+                  "value": "PORT"
+                },
+                {
+                  "key": "fromCode",
+                  "value": "277"
+                },
+                {
+                  "key": "toType",
+                  "value": "IATA"
+                },
+                {
+                  "key": "toCode",
+                  "value": "BCN"
+                },
+                {
+                  "key": "outbound",
+                  "value": "2026-06-10T15:00:00"
+                },
+                {
+                  "key": "inbound",
+                  "value": "2026-06-20T15:00:00"
+                },
+                {
+                  "key": "adults",
+                  "value": "2"
+                },
+                {
+                  "key": "children",
+                  "value": "1"
+                },
+                {
+                  "key": "infants",
+                  "value": "0"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {},
+                "exec": [
+                  "// Begin UTC creation",
+                  "const CryptoJS = require('crypto-js');",
+                  "var utcDate = Math.floor(new Date().getTime() / 1000);",
+                  "",
+                  "// Begin Signature Assembly",
+                  "var publicKey = pm.environment.get(\"Api-key\");",
+                  "var privateKey = pm.environment.get(\"secret\");",
+                  "var assemble = publicKey + privateKey + utcDate;",
+                  "",
+                  "// Begin SHA-256 Encryption",
+                  "const hash = CryptoJS.SHA256(assemble).toString(CryptoJS.enc.Hex);",
+                  "",
+                  "// Set header variable",
+                  "pm.environment.set(\"X-Signature\", hash);",
+                  "pm.environment.set(\"X-Timestamp\", utcDate);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Availability - ROUND SERVICE GPS-STATION",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Api-Key",
+                "value": "{{Api-key}}",
+                "description": "",
+                "disabled": false,
+                "type": "default"
+              },
+              {
+                "key": "X-Signature",
+                "value": "{{X-Signature}}",
+                "description": "",
+                "disabled": false,
+                "type": "default"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "",
+            "url": {
+              "raw": "https://api.test.hotelbeds.com/transfer-api/1.0/availability/:language/from/:fromType/:fromCode/to/:toType/:toCode/:outbound/:inbound/:adults/:children/:infants",
+              "protocol": "https",
+              "host": [
+                "api",
+                "test",
+                "hotelbeds",
+                "com"
+              ],
+              "path": [
+                "transfer-api",
+                "1.0",
+                "availability",
+                ":language",
+                "from",
+                ":fromType",
+                ":fromCode",
+                "to",
+                ":toType",
+                ":toCode",
+                ":outbound",
+                ":inbound",
+                ":adults",
+                ":children",
+                ":infants"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "language",
+                  "value": "en"
+                },
+                {
+                  "key": "fromType",
+                  "value": "GPS"
+                },
+                {
+                  "key": "fromCode",
+                  "value": "41.37922361120819, 2.1520072356885365"
+                },
+                {
+                  "key": "toType",
+                  "value": "STATION"
+                },
+                {
+                  "key": "toCode",
+                  "value": "930"
+                },
+                {
+                  "key": "outbound",
+                  "value": "2026-06-10T15:00:00"
+                },
+                {
+                  "key": "inbound",
+                  "value": "2026-06-20T15:00:00"
+                },
+                {
+                  "key": "adults",
+                  "value": "2"
+                },
+                {
+                  "key": "children",
+                  "value": "1"
+                },
+                {
+                  "key": "infants",
+                  "value": "0"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {},
+                "exec": [
+                  "",
+                  "//Begin UTC creation",
+                  "const CryptoJS = require('crypto-js');",
+                  "var utcDate = Math.floor(new Date().getTime() / 1000);",
+                  "const vars = bru.envVariables;",
+                  " ",
+                  "//Begin Signature Assembly",
+                  "var publicKey = vars[\"Api-key\"];",
+                  "var privateKey = vars.secret;",
+                  "var assemble = (publicKey+privateKey+utcDate);",
+                  " ",
+                  "//Begin SHA-256 Encryption",
+                  "const hash = CryptoJS.SHA256(assemble).toString();",
+                  "const encryption = (hash.toString(CryptoJS.enc.Hex));",
+                  "pm.environment.set(\"X-Signature\", encryption);",
+                  ""
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "auth": {
+        "type": "noauth"
+      }
+    },
+    {
+      "name": "AVAIL ROUTES",
+      "item": [
+        {
+          "name": "Availability - Routes MAX 25RQ",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Api-Key",
+                "value": "{{Api-key}}",
+                "description": "",
+                "disabled": false,
+                "type": "default"
+              },
+              {
+                "key": "X-Signature",
+                "value": "{{X-Signature}}",
+                "description": "",
+                "disabled": false,
+                "type": "default"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "description": "",
+                "disabled": false,
+                "type": "default"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "",
+            "url": {
+              "raw": "https://api.test.hotelbeds.com/transfer-api/1.0/availability/routes/:language/:adults/:children/:infants",
+              "protocol": "https",
+              "host": [
+                "api",
+                "test",
+                "hotelbeds",
+                "com"
+              ],
+              "path": [
+                "transfer-api",
+                "1.0",
+                "availability",
+                "routes",
+                ":language",
+                ":adults",
+                ":children",
+                ":infants"
+              ],
+              "query": [
+                {
+                  "key": "vehicle",
+                  "value": "BE"
+                },
+                {
+                  "key": "type",
+                  "value": "PRVT"
+                },
+                {
+                  "key": "category",
+                  "value": "STDN"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "language",
+                  "value": "en"
+                },
+                {
+                  "key": "adults",
+                  "value": "2"
+                },
+                {
+                  "key": "children",
+                  "value": "1"
+                },
+                {
+                  "key": "infants",
+                  "value": "0"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "[\n   {\n     \"id\": \"IATA-PMI-ATLAS-1523\",\n     \"dateTime\": \"2026-12-10T10:00:00\"\n   },   \n     {\n     \"id\": \"IATA-PMI-ATLAS-565578\",\n     \"dateTime\": \"2026-12-10T10:00:00\"\n   },\n  {\n     \"id\": \"IATA-PMI-ATLAS-200041\",\n     \"dateTime\": \"2026-12-10T10:00:00\"\n   }\n  \n]",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {},
+                "exec": [
+                  "",
+                  "//Begin UTC creation",
+                  "const CryptoJS = require('crypto-js');",
+                  "var utcDate = Math.floor(new Date().getTime() / 1000);",
+                  "const vars = bru.envVariables;",
+                  " ",
+                  "//Begin Signature Assembly",
+                  "var publicKey = vars[\"Api-key\"];",
+                  "var privateKey = vars.secret;",
+                  "var assemble = (publicKey+privateKey+utcDate);",
+                  " ",
+                  "//Begin SHA-256 Encryption",
+                  "const hash = CryptoJS.SHA256(assemble).toString();",
+                  "const encryption = (hash.toString(CryptoJS.enc.Hex));",
+                  "pm.environment.set(\"X-Signature\", encryption);",
+                  ""
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "auth": {
+        "type": "noauth"
+      }
+    },
+    {
+      "name": "BOOKING",
+      "item": [
+        {
+          "name": "Confirm ONE WAY ARRIVAL IATA",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Api-Key",
+                "value": "{{Api-key}}",
+                "description": "",
+                "disabled": false,
+                "type": "default"
+              },
+              {
+                "key": "X-Signature",
+                "value": "{{X-Signature}}",
+                "description": "",
+                "disabled": false,
+                "type": "default"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "description": "",
+                "disabled": false,
+                "type": "default"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "",
+            "url": {
+              "raw": "https://api.test.hotelbeds.com/transfer-api/1.0/bookings",
+              "protocol": "https",
+              "host": [
+                "api",
+                "test",
+                "hotelbeds",
+                "com"
+              ],
+              "path": [
+                "transfer-api",
+                "1.0",
+                "bookings"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"language\": \"en\",\n    \"holder\": {\n        \"name\": \"John\",\n        \"surname\": \"Doe\",\n        \"email\": \"john.doe@hotelbeds.com\",\n        \"phone\": \"+16543245812\"\n    },\n    \"transfers\": [\n        {\n            \"rateKey\": \"DEPARTURE|STATION|847|IATA|AMS|2026-05-08|06:55|2026-05-08|10:00|2~0~0||3|||||221|PRVT||CR|STND|68.06||||43|AMS|SIMPLE|29fbcc56322002bd5bd37c891d08f833|1446616|T|gh3yf5d2hwpbnpfwwmgbz36e|2026-03-10|13:57\",\n            \"transferDetails\": [\n              {\n                \"type\": \"TRAIN\",\n                \"direction\": \"ARRIVAL\",\n                \"code\": \"XR1234\",\n                \"companyName\": null\n              },\n              {\n                \"type\": \"FLIGHT\",\n                \"direction\": \"DEPARTURE\",\n                \"code\": \"XR1234\",\n                \"companyName\": null\n              }\n          ]\n        }\n    ],\n    \n    \"clientReference\": \"BOSTON\",\n    \"welcomeMessage\": \"Welcome\",\n    \"remark\": \"Booking remark.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {},
+                "exec": [
+                  "// Begin UTC creation",
+                  "const CryptoJS = require('crypto-js');",
+                  "var utcDate = Math.floor(new Date().getTime() / 1000);",
+                  "",
+                  "// Begin Signature Assembly",
+                  "var publicKey = pm.environment.get(\"Api-key\");",
+                  "var privateKey = pm.environment.get(\"secret\");",
+                  "var assemble = publicKey + privateKey + utcDate;",
+                  "",
+                  "// Begin SHA-256 Encryption",
+                  "const hash = CryptoJS.SHA256(assemble).toString(CryptoJS.enc.Hex);",
+                  "",
+                  "// Set header variable",
+                  "pm.environment.set(\"X-Signature\", hash);",
+                  "pm.environment.set(\"X-Timestamp\", utcDate);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Confirm - ONE WAY origin GPS",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Api-Key",
+                "value": "{{Api-key}}",
+                "description": "",
+                "disabled": false,
+                "type": "default"
+              },
+              {
+                "key": "X-Signature",
+                "value": "{{X-Signature}}",
+                "description": "",
+                "disabled": false,
+                "type": "default"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "description": "",
+                "disabled": false,
+                "type": "default"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "",
+            "url": {
+              "raw": "https://api.test.hotelbeds.com/transfer-api/1.0/bookings",
+              "protocol": "https",
+              "host": [
+                "api",
+                "test",
+                "hotelbeds",
+                "com"
+              ],
+              "path": [
+                "transfer-api",
+                "1.0",
+                "bookings"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"language\": \"en\",\n    \"holder\": {\n        \"name\": \"John\",\n        \"surname\": \"Doe\",\n        \"email\": \"john.doe@hotelbeds.com\",\n        \"phone\": \"+16543245812\"\n    },\n    \"transfers\": [\n        {\n            \"rateKey\": \"ARRIVAL|IATA|MAD|ATLAS~GPS|320769~40.42274031536268, -3.6959143159750876|2026-08-28|17:00|2026-08-28|17:00|2~0~0||3|||||102|PRVT||CR|PRM|59.52||||18|320769|SIMPLE|78d6fd7a25d69bed10c44c1a0f4e948f|1591482|T|9b16eb32e8dc992347d69a3b4738d27d|2026-07-29|10:42\",\n            \"transferDetails\": [\n              {\n                \"type\": \"FLIGHT\",\n                \"direction\": \"ARRIVAL\",\n                \"code\": \"IB111\",\n                \"companyName\": \"MSC\"\n              }\n          ],\n            \"pickupInformation\": {\n                 \"name\": \"Name of the hotel or destination point\",\n              \"address\": \"Name of the street\",\n              \"town\": \"A\",\n              \"country\": \"Country\",\n              \"zip\": \"Postal Code\"\n            }\n        }\n    ],    \n    \"clientReference\": \"Client reference\",\n    \"welcomeMessage\": \"Welcome ohn Doe\",\n    \"remark\": \"Booking  go here.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {},
+                "exec": [
+                  "// Begin UTC creation",
+                  "const CryptoJS = require('crypto-js');",
+                  "var utcDate = Math.floor(new Date().getTime() / 1000);",
+                  "",
+                  "// Begin Signature Assembly",
+                  "var publicKey = pm.environment.get(\"Api-key\");",
+                  "var privateKey = pm.environment.get(\"secret\");",
+                  "var assemble = publicKey + privateKey + utcDate;",
+                  "",
+                  "// Begin SHA-256 Encryption",
+                  "const hash = CryptoJS.SHA256(assemble).toString(CryptoJS.enc.Hex);",
+                  "",
+                  "// Set header variable",
+                  "pm.environment.set(\"X-Signature\", hash);",
+                  "pm.environment.set(\"X-Timestamp\", utcDate);",
+                  ""
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {},
+                "exec": [
+                  "// Tests",
+                  "/** PARSE RESPONSE **/",
+                  "",
+                  "var data = JSON.parse(responseBody);",
+                  "var reference = data && data.bookings[0].reference;",
+                  "",
+                  "/** PREPARE NEXT STEPS VARIABLES **/",
+                  "",
+                  "// postman.setGlobalVariable(\"test_transfer_bookingReference\", reference);",
+                  "",
+                  "tests[\"Status code is 200\"] = responseCode.code === 200;"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Confirm - ONE WAY destination GPS",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Api-Key",
+                "value": "{{Api-key}}",
+                "description": "",
+                "disabled": false,
+                "type": "default"
+              },
+              {
+                "key": "X-Signature",
+                "value": "{{X-Signature}}",
+                "description": "",
+                "disabled": false,
+                "type": "default"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "description": "",
+                "disabled": false,
+                "type": "default"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "",
+            "url": {
+              "raw": "https://api.test.hotelbeds.com/transfer-api/1.0/bookings",
+              "protocol": "https",
+              "host": [
+                "api",
+                "test",
+                "hotelbeds",
+                "com"
+              ],
+              "path": [
+                "transfer-api",
+                "1.0",
+                "bookings"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"language\": \"en\",\n    \"holder\": {\n        \"name\": \"John\",\n        \"surname\": \"Doe\",\n        \"email\": \"john.doe@hotelbeds.com\",\n        \"phone\": \"+16543245812\"\n    },\n    \"transfers\": [\n        {\n            \"rateKey\": \"ARRIVAL|IATA|LIS|ATLAS~GPS|955604~38.7201,-9.1427|2026-06-01|10:00|2026-06-01|10:00|2~0~0||99|||||59|SHRD||SH|STND|28.54||||39|955604|SIMPLE|1138ae35671131ecff3e32869da9794f|1403444|T|jrysrvvs769p8a2kx35cppae|2026-05-21|15:22\",\n            \"transferDetails\": [\n              {\n                \"type\": \"FLIGHT\",\n                \"direction\": \"ARRIVAL\",\n                \"code\": \"1234\",\n                \"companyName\": \"RENFE\"\n              }\n          ],\n            \"dropoffInformation\": {\n                 \"name\": \"Name of the hotel or destination point\",\n              \"address\": \"Name of the street\",\n              \"town\": \"Town\",\n              \"country\": \"Country\",\n              \"zip\": \"Postal Code\"\n            }\n        }\n    ],    \n    \"clientReference\": \"Client internal reference\",\n    \"welcomeMessage\": \"Welcome Mr. John Doe\",\n    \"remark\": \"Booking remarks go here.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {},
+                "exec": [
+                  "// Begin UTC creation",
+                  "const CryptoJS = require('crypto-js');",
+                  "var utcDate = Math.floor(new Date().getTime() / 1000);",
+                  "",
+                  "// Begin Signature Assembly",
+                  "var publicKey = pm.environment.get(\"Api-key\");",
+                  "var privateKey = pm.environment.get(\"secret\");",
+                  "var assemble = publicKey + privateKey + utcDate;",
+                  "",
+                  "// Begin SHA-256 Encryption",
+                  "const hash = CryptoJS.SHA256(assemble).toString(CryptoJS.enc.Hex);",
+                  "",
+                  "// Set header variable",
+                  "pm.environment.set(\"X-Signature\", hash);",
+                  "pm.environment.set(\"X-Timestamp\", utcDate);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {},
+                "exec": [
+                  "// Tests",
+                  "/** PARSE RESPONSE **/",
+                  "",
+                  "var data = JSON.parse(responseBody);",
+                  "var reference = data && data.bookings[0].reference;",
+                  "",
+                  "/** PREPARE NEXT STEPS VARIABLES **/",
+                  "",
+                  "// postman.setGlobalVariable(\"test_transfer_bookingReference\", reference);",
+                  "",
+                  "tests[\"Status code is 200\"] = responseCode.code === 200;"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Confirm Mullti ROUND Service",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Api-Key",
+                "value": "{{Api-key}}",
+                "description": "",
+                "disabled": false,
+                "type": "default"
+              },
+              {
+                "key": "X-Signature",
+                "value": "{{X-Signature}}",
+                "description": "",
+                "disabled": false,
+                "type": "default"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "description": "",
+                "disabled": false,
+                "type": "default"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "",
+            "url": {
+              "raw": "https://api.test.hotelbeds.com/transfer-api/1.0/bookings",
+              "protocol": "https",
+              "host": [
+                "api",
+                "test",
+                "hotelbeds",
+                "com"
+              ],
+              "path": [
+                "transfer-api",
+                "1.0",
+                "bookings"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"language\": \"es\",\n    \"holder\": {\n        \"name\": \"John\",\n        \"surname\": \"Doe\",\n        \"email\": \"john.doe@hotelbeds.com\",\n        \"phone\": \"+16543245812\"\n    },\n    \"transfers\": [\n        {\n            \"rateKey\": \"ARRIVAL|IATA|OTP|ATLAS~GPS|1237046~44.439792,26.097702|2026-11-30|15:05|2026-11-30|15:05|3~0~0||3|||||460|PRVT||CR|STND|24.74||||43|1237046|SIMPLE|d78a6107cd11008a613b59a4c10d22c8|1561276|R|vfdn9puk6242t6mcwz4ucvt9|2026-10-01|14:01\",\n            \"transferDetails\": [\n              {\n                \"type\": \"FLIGHT\",\n                \"direction\": \"ARRIVAL\",\n                \"code\": \"XR1234\",\n                \"companyName\": \"RYANAIR\"\n              }\n          ],\n            \"dropoffInformation\": {\n                 \"name\": \"Name of the hotel or destination point\",\n              \"address\": \"Name of the street\",\n              \"town\": \"A\",\n              \"country\": \"Country\",\n              \"zip\": \"Postal Code\"\n            }\n        },\n        {\n            \"rateKey\": \"DEPARTURE|ATLAS~GPS|1237046~44.439792,26.097702|IATA|OTP|2026-12-02|05:10|2026-12-02|08:25|3~0~0||3|||||460|PRVT||CR|STND|24.74||||43|OTP|SIMPLE|c05cf3c2baa7a52872c46110f95048e6|1561276|R|vfdn9puk6242t6mcwz4ucvt9|2026-10-01|14:01\",\n            \"transferDetails\": [\n              {\n                \"type\": \"FLIGHT\",\n                \"direction\": \"DEPARTURE\",\n                \"code\": \"XR4567\",\n                \"companyName\": \"RYANAIR\"\n              }\n          ],\n            \"pickupInformation\": {\n                 \"name\": \"Name of the hotel or destination point\",\n              \"address\": \"Name of the street\",\n              \"town\": \"A\",\n              \"country\": \"Country\",\n              \"zip\": \"Postal Code\"\n            }}\n    ],\n \"clientReference\": \"1539626455\",\n        \"welcomeMessage\": \"Welcome Ms Angela Day\",\n        \"remark\": \"Booking remarks go here.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {},
+                "exec": [
+                  "// Begin UTC creation",
+                  "const CryptoJS = require('crypto-js');",
+                  "var utcDate = Math.floor(new Date().getTime() / 1000);",
+                  "",
+                  "// Begin Signature Assembly",
+                  "var publicKey = pm.environment.get(\"Api-key\");",
+                  "var privateKey = pm.environment.get(\"secret\");",
+                  "var assemble = publicKey + privateKey + utcDate;",
+                  "",
+                  "// Begin SHA-256 Encryption",
+                  "const hash = CryptoJS.SHA256(assemble).toString(CryptoJS.enc.Hex);",
+                  "",
+                  "// Set header variable",
+                  "pm.environment.set(\"X-Signature\", hash);",
+                  "pm.environment.set(\"X-Timestamp\", utcDate);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {},
+                "exec": [
+                  "// Tests",
+                  "/** PARSE RESPONSE **/",
+                  "",
+                  "var data = JSON.parse(responseBody);",
+                  "var reference = data && data.bookings[0].reference;",
+                  "",
+                  "/** PREPARE NEXT STEPS VARIABLES **/",
+                  "",
+                  "// postman.setGlobalVariable(\"test_transfer_bookingReference\", reference);",
+                  "",
+                  "tests[\"Status code is 200\"] = responseCode.code === 200;"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Cancel",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Api-Key",
+                "value": "{{Api-key}}",
+                "description": "",
+                "disabled": false,
+                "type": "default"
+              },
+              {
+                "key": "X-Signature",
+                "value": "{{X-Signature}}",
+                "description": "",
+                "disabled": false,
+                "type": "default"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "description": "",
+                "disabled": false,
+                "type": "default"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "",
+            "url": {
+              "raw": "https://api.test.hotelbeds.com/transfer-api/1.0/bookings/:language/reference/:reference?simulation=false",
+              "protocol": "https",
+              "host": [
+                "api",
+                "test",
+                "hotelbeds",
+                "com"
+              ],
+              "path": [
+                "transfer-api",
+                "1.0",
+                "bookings",
+                ":language",
+                "reference",
+                ":reference"
+              ],
+              "query": [
+                {
+                  "key": "simulation",
+                  "value": "false"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "language",
+                  "value": "en"
+                },
+                {
+                  "key": "reference",
+                  "value": "221-5547141"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {},
+                "exec": [
+                  "// Begin UTC creation",
+                  "const CryptoJS = require('crypto-js');",
+                  "var utcDate = Math.floor(new Date().getTime() / 1000);",
+                  "",
+                  "// Begin Signature Assembly",
+                  "var publicKey = pm.environment.get(\"Api-key\");",
+                  "var privateKey = pm.environment.get(\"secret\");",
+                  "var assemble = publicKey + privateKey + utcDate;",
+                  "",
+                  "// Begin SHA-256 Encryption",
+                  "const hash = CryptoJS.SHA256(assemble).toString(CryptoJS.enc.Hex);",
+                  "",
+                  "// Set header variable",
+                  "pm.environment.set(\"X-Signature\", hash);",
+                  "pm.environment.set(\"X-Timestamp\", utcDate);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Booking",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Api-Key",
+                "value": "{{Api-key}}",
+                "description": "",
+                "disabled": false,
+                "type": "default"
+              },
+              {
+                "key": "X-Signature",
+                "value": "{{X-Signature}}",
+                "description": "",
+                "disabled": false,
+                "type": "default"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "description": "",
+                "disabled": false,
+                "type": "default"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "",
+            "url": {
+              "raw": "https://api.test.hotelbeds.com/transfer-api/1.0/bookings/:language/reference/:reference",
+              "protocol": "https",
+              "host": [
+                "api",
+                "test",
+                "hotelbeds",
+                "com"
+              ],
+              "path": [
+                "transfer-api",
+                "1.0",
+                "bookings",
+                ":language",
+                "reference",
+                ":reference"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "language",
+                  "value": "es"
+                },
+                {
+                  "key": "reference",
+                  "value": "102-20270890"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {},
+                "exec": [
+                  "// Begin UTC creation",
+                  "const CryptoJS = require('crypto-js');",
+                  "var utcDate = Math.floor(new Date().getTime() / 1000);",
+                  "",
+                  "// Begin Signature Assembly",
+                  "var publicKey = pm.environment.get(\"Api-key\");",
+                  "var privateKey = pm.environment.get(\"secret\");",
+                  "var assemble = publicKey + privateKey + utcDate;",
+                  "",
+                  "// Begin SHA-256 Encryption",
+                  "const hash = CryptoJS.SHA256(assemble).toString(CryptoJS.enc.Hex);",
+                  "",
+                  "// Set header variable",
+                  "pm.environment.set(\"X-Signature\", hash);",
+                  "pm.environment.set(\"X-Timestamp\", utcDate);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Booking List",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Api-Key",
+                "value": "{{Api-key}}",
+                "description": "",
+                "disabled": false,
+                "type": "default"
+              },
+              {
+                "key": "X-Signature",
+                "value": "{{X-Signature}}",
+                "description": "",
+                "disabled": false,
+                "type": "default"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "description": "",
+                "disabled": false,
+                "type": "default"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "",
+            "url": {
+              "raw": "https://api.test.hotelbeds.com/transfer-api/1.0/bookings/:language?dateType=FROM_CREATION&offset=1&fromDate=2025-01-01&toDate=2025-01-01&limit=1000",
+              "protocol": "https",
+              "host": [
+                "api",
+                "test",
+                "hotelbeds",
+                "com"
+              ],
+              "path": [
+                "transfer-api",
+                "1.0",
+                "bookings",
+                ":language"
+              ],
+              "query": [
+                {
+                  "key": "dateType",
+                  "value": "FROM_CREATION"
+                },
+                {
+                  "key": "offset",
+                  "value": "1"
+                },
+                {
+                  "key": "fromDate",
+                  "value": "2025-01-01"
+                },
+                {
+                  "key": "toDate",
+                  "value": "2025-01-01"
+                },
+                {
+                  "key": "limit",
+                  "value": "1000"
+                },
+                {
+                  "key": "agency",
+                  "value": "TESTQA_TR"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "language",
+                  "value": "en"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {},
+                "exec": [
+                  "// Begin UTC creation",
+                  "const CryptoJS = require('crypto-js');",
+                  "var utcDate = Math.floor(new Date().getTime() / 1000);",
+                  "",
+                  "// Begin Signature Assembly",
+                  "var publicKey = pm.environment.get(\"Api-key\");",
+                  "var privateKey = pm.environment.get(\"secret\");",
+                  "var assemble = publicKey + privateKey + utcDate;",
+                  "",
+                  "// Begin SHA-256 Encryption",
+                  "const hash = CryptoJS.SHA256(assemble).toString(CryptoJS.enc.Hex);",
+                  "",
+                  "// Set header variable",
+                  "pm.environment.set(\"X-Signature\", hash);",
+                  "pm.environment.set(\"X-Timestamp\", utcDate);"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "auth": {
+        "type": "noauth"
+      }
+    },
+    {
+      "name": "AMENDMENTS",
+      "item": [
+        {
+          "name": "Amend Holder Details",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Api-Key",
+                "value": "{{Api-key}}",
+                "description": "",
+                "disabled": false,
+                "type": "default"
+              },
+              {
+                "key": "X-Signature",
+                "value": "{{X-Signature}}",
+                "description": "",
+                "disabled": false,
+                "type": "default"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "description": "",
+                "disabled": false,
+                "type": "default"
+              }
+            ],
+            "description": "",
+            "url": {
+              "raw": "https://api.test.hotelbeds.com/transfer-api/1.0/bookings",
+              "protocol": "https",
+              "host": [
+                "api",
+                "test",
+                "hotelbeds",
+                "com"
+              ],
+              "path": [
+                "transfer-api",
+                "1.0",
+                "bookings"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reference\": \"XXX-YYYYYYY\",\n  \"language\": \"en\",\n  \"holder\": {\n    \"name\": \"Juan\",\n    \"surname\": \"Pérez\",\n    \"email\": \"juanperez@hs.com\",\n    \"phone\": \"+855894118\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {},
+                "exec": [
+                  "// Begin UTC creation",
+                  "const CryptoJS = require('crypto-js');",
+                  "var utcDate = Math.floor(new Date().getTime() / 1000);",
+                  "",
+                  "// Begin Signature Assembly",
+                  "var publicKey = pm.environment.get(\"Api-key\");",
+                  "var privateKey = pm.environment.get(\"secret\");",
+                  "var assemble = publicKey + privateKey + utcDate;",
+                  "",
+                  "// Begin SHA-256 Encryption",
+                  "const hash = CryptoJS.SHA256(assemble).toString(CryptoJS.enc.Hex);",
+                  "",
+                  "// Set header variable",
+                  "pm.environment.set(\"X-Signature\", hash);",
+                  "pm.environment.set(\"X-Timestamp\", utcDate);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Amend Transfer Details",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Api-Key",
+                "value": "{{Api-key}}",
+                "description": "",
+                "disabled": false,
+                "type": "default"
+              },
+              {
+                "key": "X-Signature",
+                "value": "{{X-Signature}}",
+                "description": "",
+                "disabled": false,
+                "type": "default"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "description": "",
+                "disabled": false,
+                "type": "default"
+              }
+            ],
+            "description": "",
+            "url": {
+              "raw": "https://api.test.hotelbeds.com/transfer-api/1.0/bookings",
+              "protocol": "https",
+              "host": [
+                "api",
+                "test",
+                "hotelbeds",
+                "com"
+              ],
+              "path": [
+                "transfer-api",
+                "1.0",
+                "bookings"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reference\": \"XXX-YYYYYYY\",\n  \"language\": \"en\",\n  \"transfers\": [\n    {\n      \"id\": 1,\n      \"transferDetails\": [\n        {\n          \"transferDateTime\": \"2026-07-22T14:00:00\",          \n          \"type\": \"FLIGHT\",\n          \"direction\": \"DEPARTURE\",\n          \"code\": \"X1234\",\n          \"companyName\": \"SPACE\",\n          \"pickupTime\": \"2026-10-10T12:00\"\n        }\n      ]\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {},
+                "exec": [
+                  "// Begin UTC creation",
+                  "const CryptoJS = require('crypto-js');",
+                  "var utcDate = Math.floor(new Date().getTime() / 1000);",
+                  "",
+                  "// Begin Signature Assembly",
+                  "var publicKey = pm.environment.get(\"Api-key\");",
+                  "var privateKey = pm.environment.get(\"secret\");",
+                  "var assemble = publicKey + privateKey + utcDate;",
+                  "",
+                  "// Begin SHA-256 Encryption",
+                  "const hash = CryptoJS.SHA256(assemble).toString(CryptoJS.enc.Hex);",
+                  "",
+                  "// Set header variable",
+                  "pm.environment.set(\"X-Signature\", hash);",
+                  "pm.environment.set(\"X-Timestamp\", utcDate);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Amend Pickup time",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Api-Key",
+                "value": "{{Api-key}}",
+                "description": "",
+                "disabled": false,
+                "type": "default"
+              },
+              {
+                "key": "X-Signature",
+                "value": "{{X-Signature}}",
+                "description": "",
+                "disabled": false,
+                "type": "default"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "description": "",
+                "disabled": false,
+                "type": "default"
+              }
+            ],
+            "description": "",
+            "url": {
+              "raw": "https://api.test.hotelbeds.com/transfer-api/1.0/bookings",
+              "protocol": "https",
+              "host": [
+                "api",
+                "test",
+                "hotelbeds",
+                "com"
+              ],
+              "path": [
+                "transfer-api",
+                "1.0",
+                "bookings"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reference\": \"XXX-YYYYYY\",\n  \"language\": \"en\",\n  \"transfers\": [\n    {\n      \"id\": 1,\n      \"pickupTime\": \"2026-10-10T12:00\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {},
+                "exec": [
+                  "// Begin UTC creation",
+                  "const CryptoJS = require('crypto-js');",
+                  "var utcDate = Math.floor(new Date().getTime() / 1000);",
+                  "",
+                  "// Begin Signature Assembly",
+                  "var publicKey = pm.environment.get(\"Api-key\");",
+                  "var privateKey = pm.environment.get(\"secret\");",
+                  "var assemble = publicKey + privateKey + utcDate;",
+                  "",
+                  "// Begin SHA-256 Encryption",
+                  "const hash = CryptoJS.SHA256(assemble).toString(CryptoJS.enc.Hex);",
+                  "",
+                  "// Set header variable",
+                  "pm.environment.set(\"X-Signature\", hash);",
+                  "pm.environment.set(\"X-Timestamp\", utcDate);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Amend Acommodation Arrival",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Api-Key",
+                "value": "{{Api-key}}",
+                "description": "",
+                "disabled": false,
+                "type": "default"
+              },
+              {
+                "key": "X-Signature",
+                "value": "{{X-Signature}}",
+                "description": "",
+                "disabled": false,
+                "type": "default"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "description": "",
+                "disabled": false,
+                "type": "default"
+              }
+            ],
+            "description": "",
+            "url": {
+              "raw": "https://api.test.hotelbeds.com/transfer-api/1.0/bookings",
+              "protocol": "https",
+              "host": [
+                "api",
+                "test",
+                "hotelbeds",
+                "com"
+              ],
+              "path": [
+                "transfer-api",
+                "1.0",
+                "bookings"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reference\": \"XXX-YYYYYYY\",\n  \"language\": \"en\",\n  \"transfers\": [\n    {\n      \"id\": 1,\n      \"dropoffInformation\": {\n        \"name\": \"test\",\n        \"address\": \"c/pruebas\",\n        \"town\": \"palma\",\n        \"country\": \"España\",\n        \"zip\": \"07015\"\n      }\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {},
+                "exec": [
+                  "// Begin UTC creation",
+                  "const CryptoJS = require('crypto-js');",
+                  "var utcDate = Math.floor(new Date().getTime() / 1000);",
+                  "",
+                  "// Begin Signature Assembly",
+                  "var publicKey = pm.environment.get(\"Api-key\");",
+                  "var privateKey = pm.environment.get(\"secret\");",
+                  "var assemble = publicKey + privateKey + utcDate;",
+                  "",
+                  "// Begin SHA-256 Encryption",
+                  "const hash = CryptoJS.SHA256(assemble).toString(CryptoJS.enc.Hex);",
+                  "",
+                  "// Set header variable",
+                  "pm.environment.set(\"X-Signature\", hash);",
+                  "pm.environment.set(\"X-Timestamp\", utcDate);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Amend Acommodation Departure",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Api-Key",
+                "value": "{{Api-key}}",
+                "description": "",
+                "disabled": false,
+                "type": "default"
+              },
+              {
+                "key": "X-Signature",
+                "value": "{{X-Signature}}",
+                "description": "",
+                "disabled": false,
+                "type": "default"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "description": "",
+                "disabled": false,
+                "type": "default"
+              }
+            ],
+            "description": "",
+            "url": {
+              "raw": "https://api.test.hotelbeds.com/transfer-api/1.0/bookings",
+              "protocol": "https",
+              "host": [
+                "api",
+                "test",
+                "hotelbeds",
+                "com"
+              ],
+              "path": [
+                "transfer-api",
+                "1.0",
+                "bookings"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reference\": \"XXX-YYYYYYY\",\n  \"language\": \"en\",\n  \"transfers\": [\n    {\n      \"id\": 1,\n      \"pickupInformation\": {\n        \"name\": \"test\",\n        \"address\": \"c/pruebas\",\n        \"town\": \"palma\",\n        \"country\": \"España\",\n        \"zip\": \"07015\"\n      }\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Amend Transfer Details (Airport-Port)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Api-Key",
+                "value": "{{Api-key}}",
+                "description": "",
+                "disabled": false,
+                "type": "default"
+              },
+              {
+                "key": "X-Signature",
+                "value": "{{X-Signature}}",
+                "description": "",
+                "disabled": false,
+                "type": "default"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "description": "",
+                "disabled": false,
+                "type": "default"
+              }
+            ],
+            "description": "",
+            "url": {
+              "raw": "https://api.test.hotelbeds.com/transfer-api/1.0/bookings",
+              "protocol": "https",
+              "host": [
+                "api",
+                "test",
+                "hotelbeds",
+                "com"
+              ],
+              "path": [
+                "transfer-api",
+                "1.0",
+                "bookings"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reference\": \"XXX-YYYYYYY\",\n  \"language\": \"en\",\n  \"transfers\": [\n    {\n      \"id\": 1,\n      \"transferDetails\": [\n        {\n          \"transferDateTime\": \"2026-10-10T12:00\",\n          \"type\": \"FLIGHT\",\n          \"direction\": \"ARRIVAL\",\n          \"code\": \"XR1234\",\n          \"companyName\": null\n        },  {\n          \"transferDateTime\": \"2026-10-10T12:00\",\n          \"type\": \"CRUISE\",\n          \"direction\": \"DEPARTURE\",\n          \"code\": \"Celebrity\",\n          \"companyName\": null\n        }\n      ]\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {},
+                "exec": [
+                  "// Begin UTC creation",
+                  "const CryptoJS = require('crypto-js');",
+                  "var utcDate = Math.floor(new Date().getTime() / 1000);",
+                  "",
+                  "// Begin Signature Assembly",
+                  "var publicKey = pm.environment.get(\"Api-key\");",
+                  "var privateKey = pm.environment.get(\"secret\");",
+                  "var assemble = publicKey + privateKey + utcDate;",
+                  "",
+                  "// Begin SHA-256 Encryption",
+                  "const hash = CryptoJS.SHA256(assemble).toString(CryptoJS.enc.Hex);",
+                  "",
+                  "// Set header variable",
+                  "pm.environment.set(\"X-Signature\", hash);",
+                  "pm.environment.set(\"X-Timestamp\", utcDate);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Amend Transfer Details (Airport-Train)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Api-Key",
+                "value": "{{Api-key}}",
+                "description": "",
+                "disabled": false,
+                "type": "default"
+              },
+              {
+                "key": "X-Signature",
+                "value": "{{X-Signature}}",
+                "description": "",
+                "disabled": false,
+                "type": "default"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "description": "",
+                "disabled": false,
+                "type": "default"
+              }
+            ],
+            "description": "",
+            "url": {
+              "raw": "https://api.test.hotelbeds.com/transfer-api/1.0/bookings",
+              "protocol": "https",
+              "host": [
+                "api",
+                "test",
+                "hotelbeds",
+                "com"
+              ],
+              "path": [
+                "transfer-api",
+                "1.0",
+                "bookings"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reference\": \"XXX-YYYYYYY\",\n  \"language\": \"en\",\n  \"transfers\": [\n    {\n      \"id\": 1,\n      \"transferDetails\": [\n        {\n          \"transferDateTime\": \"2026-07-22T14:00:00\",\n              \"type\": \"FLIGHT\",\n              \"direction\": \"ARRIVAL\",\n              \"code\": \"XR1234\",\n              \"companyName\": null\n        },  {\n          \"transferDateTime\": \"2026-07-22T14:00:00\",\n              \"type\": \"TRAIN\",\n              \"direction\": \"DEPARTURE\",\n              \"code\": \"Train 1\",\n              \"companyName\": null\n          \n        }\n      ]\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {},
+                "exec": [
+                  "// Begin UTC creation",
+                  "const CryptoJS = require('crypto-js');",
+                  "var utcDate = Math.floor(new Date().getTime() / 1000);",
+                  "",
+                  "// Begin Signature Assembly",
+                  "var publicKey = pm.environment.get(\"Api-key\");",
+                  "var privateKey = pm.environment.get(\"secret\");",
+                  "var assemble = publicKey + privateKey + utcDate;",
+                  "",
+                  "// Begin SHA-256 Encryption",
+                  "const hash = CryptoJS.SHA256(assemble).toString(CryptoJS.enc.Hex);",
+                  "",
+                  "// Set header variable",
+                  "pm.environment.set(\"X-Signature\", hash);",
+                  "pm.environment.set(\"X-Timestamp\", utcDate);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Amend Transfer Details (Port-Airport)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Api-Key",
+                "value": "{{Api-key}}",
+                "description": "",
+                "disabled": false,
+                "type": "default"
+              },
+              {
+                "key": "X-Signature",
+                "value": "{{X-Signature}}",
+                "description": "",
+                "disabled": false,
+                "type": "default"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "description": "",
+                "disabled": false,
+                "type": "default"
+              }
+            ],
+            "description": "",
+            "url": {
+              "raw": "https://api.test.hotelbeds.com/transfer-api/1.0/bookings",
+              "protocol": "https",
+              "host": [
+                "api",
+                "test",
+                "hotelbeds",
+                "com"
+              ],
+              "path": [
+                "transfer-api",
+                "1.0",
+                "bookings"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reference\": \"XXX-YYYYYYY\",\n  \"language\": \"en\",\n  \"transfers\": [\n    {\n      \"id\": 1,\n      \"transferDetails\": [\n        {\n          \"transferDateTime\": \"2026-07-22T14:00\",\n          \"type\": \"CRUISE\",\n          \"direction\": \"ARRIVAL\",\n          \"code\": \"Celebrity\",\n          \"companyName\": null\n        },  {\n          \"transferDateTime\": \"2026-07-22T14:00\",\n          \"type\": \"FLIGHT\",\n          \"direction\": \"DEPARTURE\",\n          \"code\": \"XR1234\",\n          \"companyName\": null\n        }\n      ]\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {},
+                "exec": [
+                  "// Begin UTC creation",
+                  "const CryptoJS = require('crypto-js');",
+                  "var utcDate = Math.floor(new Date().getTime() / 1000);",
+                  "",
+                  "// Begin Signature Assembly",
+                  "var publicKey = pm.environment.get(\"Api-key\");",
+                  "var privateKey = pm.environment.get(\"secret\");",
+                  "var assemble = publicKey + privateKey + utcDate;",
+                  "",
+                  "// Begin SHA-256 Encryption",
+                  "const hash = CryptoJS.SHA256(assemble).toString(CryptoJS.enc.Hex);",
+                  "",
+                  "// Set header variable",
+                  "pm.environment.set(\"X-Signature\", hash);",
+                  "pm.environment.set(\"X-Timestamp\", utcDate);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Amend Transfer Details (Train-Airport)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Api-Key",
+                "value": "{{Api-key}}",
+                "description": "",
+                "disabled": false,
+                "type": "default"
+              },
+              {
+                "key": "X-Signature",
+                "value": "{{X-Signature}}",
+                "description": "",
+                "disabled": false,
+                "type": "default"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "description": "",
+                "disabled": false,
+                "type": "default"
+              }
+            ],
+            "description": "",
+            "url": {
+              "raw": "https://api.test.hotelbeds.com/transfer-api/1.0/bookings",
+              "protocol": "https",
+              "host": [
+                "api",
+                "test",
+                "hotelbeds",
+                "com"
+              ],
+              "path": [
+                "transfer-api",
+                "1.0",
+                "bookings"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reference\": \"XXX-YYYYYYY\",\n  \"language\": \"en\",\n  \"transfers\": [\n    {\n      \"id\": 1,\n      \"transferDetails\": [\n        {\n          \"transferDateTime\": \"2026-10-10T12:00\",\n          \"type\": \"TRAIN\",\n          \"direction\": \"ARRIVAL\",\n          \"code\": \"Train 2\",\n          \"companyName\": \"Company 2\"\n        },  {\n          \"transferDateTime\": \"2026-10-10T12:00\",\n          \"type\": \"FLIGHT\",\n          \"direction\": \"DEPARTURE\",\n          \"code\": \"XX1234\",\n          \"companyName\": null\n        }\n      ]\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {},
+                "exec": [
+                  "// Begin UTC creation",
+                  "const CryptoJS = require('crypto-js');",
+                  "var utcDate = Math.floor(new Date().getTime() / 1000);",
+                  "",
+                  "// Begin Signature Assembly",
+                  "var publicKey = pm.environment.get(\"Api-key\");",
+                  "var privateKey = pm.environment.get(\"secret\");",
+                  "var assemble = publicKey + privateKey + utcDate;",
+                  "",
+                  "// Begin SHA-256 Encryption",
+                  "const hash = CryptoJS.SHA256(assemble).toString(CryptoJS.enc.Hex);",
+                  "",
+                  "// Set header variable",
+                  "pm.environment.set(\"X-Signature\", hash);",
+                  "pm.environment.set(\"X-Timestamp\", utcDate);"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "Api-key",
+      "value": "",
+      "type": "default"
+    },
+    {
+      "key": "X-Signature",
+      "value": "",
+      "type": "default"
+    },
+    {
+      "key": "system.timestamp.s",
+      "value": "",
+      "type": "default"
+    },
+    {
+      "key": "secret",
+      "value": "",
+      "type": "default"
+    },
+    {
+      "key": "timestamp",
+      "value": "",
+      "type": "default"
+    },
+    {
+      "key": "assemble",
+      "value": "",
+      "type": "default"
+    }
+  ]
+}
